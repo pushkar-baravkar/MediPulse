@@ -1,8 +1,20 @@
+import { clearSession, getSession } from './auth';
+
 const DEFAULT_API_BASE_URL = import.meta.env.PROD
   ? 'https://medipulse-1sje.onrender.com'
   : 'http://localhost:5000';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/$/, '');
+
+const handleUnauthorized = (token) => {
+  const session = getSession();
+  if (!token || (session && session.token !== token)) return;
+
+  clearSession();
+  if (window.location.pathname !== '/login') {
+    window.location.replace('/login');
+  }
+};
 
 const apiFetch = async (path, options = {}) => {
   const { method = 'GET', token, body, headers = {} } = options;
@@ -20,6 +32,10 @@ const apiFetch = async (path, options = {}) => {
     });
   } catch {
     throw new Error('Unable to reach backend server');
+  }
+
+  if (response.status === 401) {
+    handleUnauthorized(token);
   }
 
   const contentType = response.headers.get('content-type') || '';
