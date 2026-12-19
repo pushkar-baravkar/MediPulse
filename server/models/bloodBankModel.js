@@ -73,12 +73,11 @@ const bloodBankSchema = new Schema(
       lowercase: true,
     },
     licenseNumber: {
-      type: String,
-      required: true,
-      trim: true,
-      uppercase: true,
-      index: true,
-    },
+  type: String,
+  required: true,
+  trim: true,
+  uppercase: true,
+},
     location: {
       type: pointSchema,
       required: true,
