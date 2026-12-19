@@ -5,19 +5,54 @@ import Doctor from "../models/doctorModel.js";
 import Patient from "../models/patientModel.js";
 import { broadcastEmergencyAlert, broadcastEmergencyStatusUpdate } from "./realtimeService.js";
 import { sendSmsReminder } from "../utils/reminderMessaging.js";
+import {
+	parseEmergencyCoordinates,
+	parseRadius,
+	isWithinBoundingBox,
+	getDistanceMeters,
+} from "../utils/emergencyGeo.js";
 
 const toPoint = (lng, lat) => {
-	const parsedLng = Number(lng);
-	const parsedLat = Number(lat);
-
-	if (!Number.isFinite(parsedLng) || !Number.isFinite(parsedLat)) {
-		throw new Error("Invalid coordinates");
-	}
+	const { lng: parsedLng, lat: parsedLat } = parseEmergencyCoordinates({ lng, lat });
 
 	return {
 		type: "Point",
 		coordinates: [parsedLng, parsedLat],
 	};
+};
+
+const findNearestAvailableAmbulance = async (center, radius) => {
+	const availabilityQuery = { status: "AVAILABLE", isActive: true };
+	const nearQuery = {
+		...availabilityQuery,
+		location: {
+			$near: {
+				$geometry: toPoint(center.lng, center.lat),
+				...(radius === undefined ? {} : { $maxDistance: radius }),
+			},
+		},
+	};
+	const indexedMatch = await Ambulance.findOne(nearQuery).select(
+		"vehicleNumber driverName driverPhone hospitalId location status"
+	);
+
+	if (indexedMatch) {
+		return indexedMatch;
+	}
+
+	const candidates = await Ambulance.find(availabilityQuery).select(
+		"vehicleNumber driverName driverPhone hospitalId location status"
+	);
+	const fallbackMatches = candidates
+		.filter((ambulance) => isWithinBoundingBox(ambulance.location, center, radius))
+		.map((ambulance) => ({
+			ambulance,
+			distance: getDistanceMeters(ambulance.location, center),
+		}))
+		.filter(({ distance }) => radius === undefined || distance <= radius)
+		.sort((first, second) => first.distance - second.distance);
+
+	return fallbackMatches[0]?.ambulance || null;
 };
 
 const getPatientSnapshot = async (patientId) => {
@@ -60,15 +95,8 @@ const assignNearestAmbulanceService = async (emergencyId) => {
 		throw new Error("Cannot assign ambulance for closed emergency request");
 	}
 
-	const nearestAmbulance = await Ambulance.findOne({
-		status: "AVAILABLE",
-		isActive: true,
-		location: {
-			$near: {
-				$geometry: emergency.location,
-			},
-		},
-	});
+	const [lng, lat] = emergency.location.coordinates;
+	const nearestAmbulance = await findNearestAvailableAmbulance({ lng, lat });
 
 	if (!nearestAmbulance) {
 		throw new Error("No available ambulance found");
@@ -207,11 +235,7 @@ const cancelEmergencyService = async (id, actorId, actorRole) => {
 
 const getNearestEmergencySupportService = async ({ lng, lat, radius = 10000 }) => {
 	const center = toPoint(lng, lat);
-	const maxDistance = Number(radius);
-
-	if (!Number.isFinite(maxDistance) || maxDistance <= 0) {
-		throw new Error("Invalid radius");
-	}
+	const maxDistance = parseRadius(radius);
 
 	const nearestHospital = await Hospital.findOne({
 		status: "approved",
@@ -223,16 +247,10 @@ const getNearestEmergencySupportService = async ({ lng, lat, radius = 10000 }) =
 		},
 	}).select("name phone location address");
 
-	const nearestAmbulance = await Ambulance.findOne({
-		status: "AVAILABLE",
-		isActive: true,
-		location: {
-			$near: {
-				$geometry: center,
-				$maxDistance: maxDistance,
-			},
-		},
-	}).select("vehicleNumber driverName driverPhone hospitalId location status");
+	const nearestAmbulance = await findNearestAvailableAmbulance(
+		{ lng: center.coordinates[0], lat: center.coordinates[1] },
+		maxDistance
+	);
 
 	let nearestDoctor = await Doctor.findOne({
 		isApproved: true,

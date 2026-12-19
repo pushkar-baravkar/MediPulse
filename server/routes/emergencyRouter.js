@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireRoles } from "../middleware/authMiddleware.js";
+import { validateEmergencyCoordinates } from "../utils/emergencyGeo.js";
 import {
 	createEmergencyController,
 	assignEmergencyController,
@@ -18,15 +19,15 @@ import {
 
 const emergencyRouter = Router();
 
-emergencyRouter.get("/support", requireRoles("patient", "admin", "hospital"), getEmergencySupportController);
+emergencyRouter.get("/support", requireRoles("patient", "admin", "hospital"), validateEmergencyCoordinates("query"), getEmergencySupportController);
 emergencyRouter.get("/alerts/my", requireRoles("patient", "admin", "hospital", "doctor", "driver"), getMyEmergencyAlertsController);
 emergencyRouter.get("/my/latest", requireRoles("patient"), getMyLatestEmergencyController);
 emergencyRouter.get("/:id/details", requireRoles("patient", "admin", "hospital", "doctor", "driver"), getEmergencyAlertByIdController);
 emergencyRouter.post("/:id/notify-driver", requireRoles("hospital", "admin"), notifyAmbulanceDriverController);
 emergencyRouter.delete("/:id", requireRoles("hospital", "admin"), removeEmergencyAlertController);
 emergencyRouter.post("/:id/hide-for-driver", requireRoles("driver", "admin"), hideEmergencyForDriverController);
-emergencyRouter.post("/trigger", requireRoles("patient", "admin"), triggerEmergencyAlertController);
-emergencyRouter.post("/", requireRoles("patient", "admin"), createEmergencyController);
+emergencyRouter.post("/trigger", requireRoles("patient", "admin"), validateEmergencyCoordinates("body"), triggerEmergencyAlertController);
+emergencyRouter.post("/", requireRoles("patient", "admin"), validateEmergencyCoordinates("body"), createEmergencyController);
 emergencyRouter.post("/:emergencyId/assign", requireRoles("admin", "hospital"), assignEmergencyController);
 emergencyRouter.post("/:id/accept", requireRoles("driver", "admin"), acceptEmergencyController);
 emergencyRouter.post("/:id/complete", requireRoles("driver", "admin", "hospital"), completeEmergencyController);
