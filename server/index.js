@@ -17,6 +17,7 @@ import bloodBankRouter from './routes/bloodBankRoutes.js';
 import bloodRequestRouter from './routes/bloodRequestRoutes.js';
 import donorRouter from './routes/donorRoutes.js';
 import dbConnect from './utils/dbConnect.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const currentFilePath = fileURLToPath(import.meta.url);
 const currentDirPath = path.dirname(currentFilePath);
@@ -68,6 +69,8 @@ app.use('/api/emergency', emergencyRouter);
 app.use('/api/bloodbanks', bloodBankRouter);
 app.use('/api/blood-requests', bloodRequestRouter);
 app.use('/api/donors', donorRouter);
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 // ===== SOCKET.IO EVENT HANDLERS =====
 const connectedUsers = new Map(); // { userId: { socketId, role, rooms } }
