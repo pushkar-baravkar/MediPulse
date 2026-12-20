@@ -70,7 +70,7 @@ function AdminShell({ children }) {
           </div>
         )}
 
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <header className="glass-nav sticky top-0 z-30 px-4 py-3 transition-all duration-300 sm:px-6 sm:py-4">
             <div className="flex items-center justify-between">
               <div>
@@ -91,7 +91,7 @@ function AdminShell({ children }) {
               </div>
             </div>
           </header>
-          <main className="p-4 sm:p-6">{children}</main>
+          <main className="min-w-0 p-4 sm:p-6">{children}</main>
         </div>
       </div>
     </div>

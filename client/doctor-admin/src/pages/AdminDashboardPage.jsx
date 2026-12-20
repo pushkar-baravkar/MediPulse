@@ -409,7 +409,7 @@ function AdminDashboardPage() {
         {statusMessage && <div className="rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 text-sm font-semibold text-emerald-300">{statusMessage}</div>}
         {error && <div className="rounded-xl border border-rose-400/40 bg-rose-400/10 px-4 py-3 text-sm font-semibold text-rose-300">{error}</div>}
 
-        <div className="flex gap-1.5 overflow-x-auto border-b border-white/10 pb-1 sm:gap-2">
+        <div className="flex flex-wrap gap-1.5 border-b border-white/10 pb-1 sm:gap-2">
           {['overview', 'hospitals', 'doctors', 'patients', 'ambulance-module', 'donors', 'emergency-reports', 'appointments'].map((tab) => (
             <button
               key={tab}

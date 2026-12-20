@@ -44,14 +44,14 @@ export default function LiveAnalytics() {
 
   // Formatting data for Recharts
   const networkData = [
-    { name: 'Hospitals', count: stats.hospitals, fill: '#3f8cff' },
-    { name: 'Doctors', count: stats.doctors, fill: '#23d5ab' },    
-    { name: 'Emergencies', count: stats.appointments, fill: '#f59e0b' }, 
+    { name: 'Hospitals', count: stats.hospitals, fill: '#2563eb' },
+    { name: 'Doctors', count: stats.doctors, fill: '#0f766e' },
+    { name: 'Emergencies', count: stats.appointments, fill: '#b45309' },
   ];
 
   const ambulanceData = [
-    { name: 'Available', value: stats.ambulancesAvailable, color: '#2dd4bf' },
-    { name: 'Dispatched', value: stats.ambulancesBusy, color: '#f43f5e' }   
+    { name: 'Available', value: stats.ambulancesAvailable, color: '#0f766e' },
+    { name: 'Dispatched', value: stats.ambulancesBusy, color: '#be123c' }
   ];
 
   const bloodGroupData = stats.bloodBreakdown.map(item => ({
@@ -63,7 +63,7 @@ export default function LiveAnalytics() {
     bloodGroupData.push({ name: 'O+', value: 12 }, { name: 'A+', value: 8 }, { name: 'B+', value: 5 });
   }
 
-  const COLORS = ['#FF6B6B', '#23D5AB', '#3F8CFF', '#F59E0B', '#8B5CF6', '#EC4899', '#10B981', '#F43F5E'];
+  const COLORS = ['#be123c', '#0f766e', '#1d4ed8', '#b45309', '#6d28d9', '#a21caf', '#047857', '#b91c1c'];
 
   return (
     <div className="w-full space-y-8 animate-fadeUp">
@@ -89,12 +89,12 @@ export default function LiveAnalytics() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={networkData} margin={{ top: 0, right: 0, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="name" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
+                <XAxis dataKey="name" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                 <RechartsTooltip 
-                  cursor={{ fill: 'rgba(255,255,255,0.03)' }}
-                  contentStyle={{ backgroundColor: '#0f1222', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff', boxShadow: '0 10px 25px rgba(0,0,0,0.3)' }}
+                  cursor={{ fill: 'rgba(15,23,42,0.04)' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#dbe5ec', borderRadius: '12px', color: '#0f172a', boxShadow: '0 10px 25px rgba(15,23,42,0.12)' }}
                 />
                 <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                   {networkData.map((entry, index) => (
@@ -116,7 +116,7 @@ export default function LiveAnalytics() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <RechartsTooltip 
-                  contentStyle={{ backgroundColor: '#0f1222', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff', boxShadow: '0 10px 25px rgba(0,0,0,0.3)' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#dbe5ec', borderRadius: '12px', color: '#0f172a', boxShadow: '0 10px 25px rgba(15,23,42,0.12)' }}
                 />
                 <Pie
                   data={bloodGroupData}
@@ -144,12 +144,12 @@ export default function LiveAnalytics() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={ambulanceData} layout="vertical" margin={{ top: 0, right: 0, left: 10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
-                <XAxis type="number" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis dataKey="name" type="category" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" horizontal={false} />
+                <XAxis type="number" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis dataKey="name" type="category" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                 <RechartsTooltip 
-                  cursor={{ fill: 'rgba(255,255,255,0.03)' }}
-                  contentStyle={{ backgroundColor: '#0f1222', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff', boxShadow: '0 10px 25px rgba(0,0,0,0.3)' }}
+                  cursor={{ fill: 'rgba(15,23,42,0.04)' }}
+                  contentStyle={{ backgroundColor: '#ffffff', borderColor: '#dbe5ec', borderRadius: '12px', color: '#0f172a', boxShadow: '0 10px 25px rgba(15,23,42,0.12)' }}
                 />
                 <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={25}>
                   {ambulanceData.map((entry, index) => (

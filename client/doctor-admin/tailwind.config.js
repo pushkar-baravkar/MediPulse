@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        slatex: '#0b1220',
-        mint: '#2dd4bf',
+        slatex: '#f4f8fb',
+        mint: '#0f766e',
         amberx: '#f59e0b',
         rosex: '#f43f5e',
-        ink: '#0f1222',
-        neon: '#23d5ab',
+        ink: '#f4f8fb',
+        neon: '#0f766e',
         coral: '#ff6b6b',
-        sky: '#3f8cff',
+        sky: '#2563eb',
       },
       boxShadow: {
-        panel: '0 18px 60px rgba(7, 13, 26, 0.45)',
-        glow: '0 0 0 1px rgba(255,255,255,0.08), 0 20px 80px rgba(35, 213, 171, 0.25)',
+        panel: '0 18px 48px rgba(15, 23, 42, 0.08)',
+        glow: '0 0 0 1px rgba(15, 118, 110, 0.12), 0 18px 48px rgba(15, 118, 110, 0.12)',
       },
       animation: {
         fadeUp: 'fadeUp 0.7s ease-out both',
