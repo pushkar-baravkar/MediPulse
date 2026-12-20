@@ -244,16 +244,25 @@ npm run build
 Run those commands from either frontend directory.
 
 ## 10. Screenshots and Demonstration
+## 📸 Application Screenshots
 
-The repository contains logo/illustration assets, but no verified application screenshots. Add screenshots here when they are available:
+### 1. Home Page
+![MediPulse Home Page](docs/screenshots/home-page.png)
 
-> **Screenshot placeholder — Patient portal:** not included in the repository.
->
-> **Screenshot placeholder — Doctor and hospital portals:** not included in the repository.
->
-> **Screenshot placeholder — Ambulance driver and admin portals:** not included in the repository.
+### 2. Patient Dashboard
+![Patient Dashboard](docs/screenshots/patient-dashboard.png)
 
-No verified live demonstration or deployment URL is documented.
+### 3. Doctor Dashboard
+![Doctor Dashboard](docs/screenshots/doctor-dashboard.png)
+
+### 4. Hospital Dashboard
+![Hospital Dashboard](docs/screenshots/hospital-dashboard.png)
+
+### 5. Ambulance Dashboard
+![Ambulance Dashboard](docs/screenshots/ambulance-dashboard.png)
+
+### 6. Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
 ## 11. AI-Assisted Development Experience
 
