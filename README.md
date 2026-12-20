@@ -2,17 +2,14 @@
 
 MediPulse is a healthcare coordination application with separate client-facing and administrator interfaces. The project combines role-based workflows for patients, doctors, hospitals, and ambulance drivers with appointment, emergency, and blood-donor management.
 
-> **Deployment note:** The links below are the production URLs supplied for this project. They have not been independently checked for availability. The repository does not establish production readiness or regulatory compliance.
-
 ## Live Application Links
 
 | Application | Link |
 | --- | --- |
 | Patient and client application | [https://medi-pulse-client.vercel.app/](https://medi-pulse-client.vercel.app/) |
 | Admin dashboard | [https://medi-pulse-admin.vercel.app/login](https://medi-pulse-admin.vercel.app/login) |
-| Backend API | [https://medipulse-187w.onrender.com](https://medipulse-187w.onrender.com) |
+|  |
 
-The backend root responds with a welcome message; it is not an API documentation page.
 
 ## Project Overview
 
@@ -261,11 +258,8 @@ The backend reads `server/.env`. The frontends read `VITE_API_BASE_URL`; configu
 | `REMINDER_LEAD_MINUTES`, `REMINDER_SCAN_INTERVAL_MS` | Optional appointment reminder timing settings. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Admin seeding inputs; credentials are required by `npm run seed:admin:credentials`. |
 
-Use placeholders when sharing configuration examples. Never put database credentials, JWT secrets, payment credentials, or messaging tokens in the README or frontend variables.
 
 ## API Integration
-
-The production API base URL supplied for this deployment is [`https://medipulse-187w.onrender.com`](https://medipulse-187w.onrender.com). The Express server mounts these route families:
 
 | Route prefix | Functionality |
 | --- | --- |
@@ -290,7 +284,7 @@ The supplied deployment arrangement is:
 - **Admin frontend:** Vercel — [medi-pulse-admin.vercel.app/login](https://medi-pulse-admin.vercel.app/login)
 - **Backend:** Deployed on Render
 
-Each Vercel configuration rewrites application routes to `index.html` for client-side routing. Both frontends communicate with the backend over HTTP and Socket.IO. Configure `VITE_API_BASE_URL` for each frontend and configure the backend's `FRONTEND_URLS`/`FRONTEND_URL` CORS settings for the deployed frontend origins. The actual Vercel environment values, Render CORS settings, database provider, and service availability were not independently verified.
+Each Vercel configuration rewrites application routes to `index.html` for client-side routing. Both frontends communicate with the backend over HTTP and Socket.IO. Configure `VITE_API_BASE_URL` for each frontend and configure the backend's `FRONTEND_URLS`/`FRONTEND_URL` CORS settings for the deployed frontend origins. 
 
 ## Security Features
 
@@ -300,8 +294,6 @@ Each Vercel configuration rewrites application routes to `index.html` for client
 - Frontend API helpers clear the stored session and redirect to login when an authenticated request receives `401`.
 - The frontends currently store authentication tokens in `localStorage`, which has security trade-offs on shared or compromised devices.
 - Socket.IO room registration accepts user/role details from the connecting client. Do not treat room membership as authorization for sensitive events without server-side socket authentication and authorization.
-
-The repository does not establish production security or healthcare-regulatory compliance. Use test data for evaluation and do not submit real patient information.
 
 ## Testing
 
