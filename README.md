@@ -244,7 +244,6 @@ npm run build
 Run those commands from either frontend directory.
 
 ## 10. Screenshots and Demonstration
-## 📸 Application Screenshots
 
 ### 1. Home Page
 ![MediPulse Home Page](docs/screenshots/home-page.png)
@@ -266,9 +265,24 @@ Run those commands from either frontend directory.
 
 ## 11. AI-Assisted Development Experience
 
-Code0 was used to analyze the existing application architecture and module relationships, and to identify backend, authentication, security, and reliability improvement opportunities. Its recommendations included centralized API error handling, expired-session handling, stronger emergency geolocation validation and fallback lookup, and focused tests for emergency geolocation behavior.
+AI tools were used during development to analyze the existing application, identify improvement opportunities, and assist with implementation.
 
-The current codebase includes shared API error middleware, frontend handling of `401` responses, geolocation validation/fallback logic, and focused geolocation tests. GitHub Copilot assisted with implementing code changes. Code0 provided architecture analysis and recommendations; it did **not** directly write or implement application code.
+### How Code0 Was Used
+
+Code0 was primarily used for architecture analysis, codebase understanding, and identifying potential improvements.
+
+The following four tasks were explored using Code0:
+
+1. **Centralized Error Handling:** Analyze backend error-handling practices and recommend a consistent API error-handling mechanism.
+2. **Authentication Improvements:** Identify expired-session and unauthorized-request handling issues.
+3. **Emergency Geolocation:** Analyze ambulance location lookup and recommend stronger coordinate validation and fallback handling.
+4. **Testing and Reliability:** Identify important emergency geolocation scenarios and recommend focused automated tests.
+
+### Implementation Experience
+
+Based on the analysis and recommendations, improvements were implemented in the project. GitHub Copilot assisted with code implementation and development.
+
+Code0 was used for analysis and recommendations; it did not directly implement application code. This workflow helped improve my understanding of AI-assisted software development, debugging, code quality, and system reliability.
 
 ## 12. Future Improvements
 
@@ -279,8 +293,9 @@ The current codebase includes shared API error middleware, frontend handling of 
 - Add a safe backend environment template and keep local backend/frontend port defaults consistent.
 - Assess durable upload storage, operational monitoring, backup, and privacy controls before any production deployment.
 
-## 13. Author and Repository
+## 13. Author and Project Links
 
 - **Project:** MediPulse
-- **Repository:** [pushkar-baravkar/MediPulse](https://github.com/pushkar-baravkar/MediPulse)
-- **Repository owner:** [Pushkar Baravkar](https://github.com/pushkar-baravkar)
+- **GitHub Repository:** [pushkar-baravkar/MediPulse](https://github.com/pushkar-baravkar/MediPulse)
+- **Live Demo:** [https://medi-pulse-client.vercel.app/](https://medi-pulse-client.vercel.app/)
+- **Repository Owner:** [Pushkar Baravkar](https://github.com/pushkar-baravkar)
