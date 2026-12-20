@@ -1,123 +1,171 @@
 # MediPulse
 
-MediPulse is a MERN healthcare management application with separate experiences for patients, doctors, hospitals, ambulance drivers, and administrators. Its React clients use an Express API backed by MongoDB, with Socket.IO events for selected appointment, availability, emergency, and blood-request updates.
+MediPulse is a healthcare coordination application with separate client-facing and administrator interfaces. The project combines role-based workflows for patients, doctors, hospitals, and ambulance drivers with appointment, emergency, and blood-donor management.
 
-> MediPulse is an application repository, not a medical service. No production deployment or live demo is verified by this README.
+> **Deployment note:** The links below are the production URLs supplied for this project. They have not been independently checked for availability. The repository does not establish production readiness or regulatory compliance.
 
-## 1. Problem Statement and Objectives
+## Live Application Links
 
-Healthcare coordination can involve disconnected workflows for finding providers, arranging appointments, managing hospital resources, responding to emergencies, and locating blood donors. MediPulse brings several of these workflows into one application.
-
-Project objectives reflected in the code include:
-
-- Provide role-specific interfaces for patients, doctors, hospitals, ambulance drivers, and administrators.
-- Support appointment and provider administration workflows.
-- Coordinate emergency requests with ambulance availability and location data.
-- Maintain blood-bank, blood-inventory, blood-request, and donor records.
-- Deliver selected updates to connected clients without requiring a full page reload.
-
-## 2. Key Features and Functionality
-
-| Area | Implemented functionality |
+| Application | Link |
 | --- | --- |
-| Patient portal | Patient registration and profile management; browse hospitals and search doctors; create and manage appointments; request emergency support and review emergency status. |
-| Doctor portal | Doctor profile and availability management; review appointments, update appointment details/status, and access payment and reminder workflows. |
-| Hospital portal | Hospital registration and profile/dashboard views; manage patients and doctors, review doctor approval workflows, and manage ambulance and emergency operations. |
-| Ambulance driver portal | View the driver's ambulance profile and emergency alerts; update ambulance status and accept, complete, or hide assigned alerts. |
-| Admin dashboard | Review and manage hospitals, doctors, patients, and appointments; inspect ambulance, donor, and emergency data. |
-| Appointment management | Create, retrieve, update, and cancel/delete appointments according to role permissions; record payments, initiate/verify Razorpay orders, and send appointment reminders. |
-| Emergency ambulance coordination | Validate emergency coordinates, find nearby available ambulances, and create, assign, accept, complete, or cancel emergency requests. |
-| Blood bank and donor management | Manage and search blood banks; create and update blood requests; register and search donors and expose donor statistics. |
-| Real-time updates | Socket.IO events cover appointment status, doctor availability, emergency alerts/status, and new blood requests. Connected frontends subscribe to selected appointment, availability, and emergency events. |
+| Patient and client application | [https://medi-pulse-client.vercel.app/](https://medi-pulse-client.vercel.app/) |
+| Admin dashboard | [https://medi-pulse-admin.vercel.app/login](https://medi-pulse-admin.vercel.app/login) |
+| Backend API | [https://medipulse-187w.onrender.com](https://medipulse-187w.onrender.com) |
 
-Available actions depend on a user's role and the server-side route authorization rules. Integrations such as payments and messaging also require their respective credentials.
+The backend root responds with a welcome message; it is not an API documentation page.
 
-## 3. Technologies Used
+## Project Overview
 
-| Group | Technologies verified in the project |
+MediPulse brings several healthcare coordination workflows into one web application. Its objectives are to provide role-specific workspaces, support appointment administration, coordinate emergency requests, and manage blood-bank and donor information through a shared backend.
+
+The patient, doctor, hospital, and ambulance-driver experiences are in the main React application. Administrators use a separate React application. Both frontends communicate with an Express API backed by MongoDB.
+
+## Key Features
+
+- **Patient portal:** Manage a patient account, browse hospitals and doctors, book appointments, and access emergency support.
+- **Doctor portal:** Manage a doctor profile and availability, review appointments, and update appointment and clinical information.
+- **Hospital portal:** View hospital activity and manage hospital-related doctor, patient, ambulance, and emergency workflows.
+- **Ambulance driver portal:** View allocated emergency cases and update ambulance availability and case status.
+- **Admin dashboard:** Review and manage hospitals, doctors, patients, appointments, ambulances, donors, and emergency reports.
+- **Appointment management:** Create and manage appointment requests, record payment details, and support reminder workflows.
+- **Emergency coordination:** Validate location coordinates, locate available resources, and manage emergency requests and dispatch status.
+- **Blood-bank and donor management:** Maintain blood-bank and inventory information, register donors, and manage blood requests.
+- **Real-time updates:** Socket.IO is used for selected appointment, doctor-availability, emergency, and blood-request updates.
+
+Actions are subject to the account role and the server-side route rules. Payment and messaging workflows depend on external service configuration.
+
+## User Roles and Functionalities
+
+| Role | Main workflows |
 | --- | --- |
-| Frontend | React 19, Vite 8, React Router, Tailwind CSS, Recharts (analytics), jsPDF (doctor frontend), Socket.IO client |
-| Backend | Node.js (ES modules), Express 5, Socket.IO, Multer for uploads |
-| Database | MongoDB with Mongoose models and GeoJSON/geospatial queries |
-| Authentication | JSON Web Tokens (JWT), `bcrypt` password hashing, and role/owner authorization middleware |
-| Integrations | Razorpay appointment payment flow; Twilio SMS and WhatsApp reminders; OpenStreetMap Nominatim reverse geocoding; MongoDB geospatial search |
+| Patient | Account/profile, provider discovery, appointment requests, emergency assistance, and nearby donor search. |
+| Doctor | Profile and availability, appointment review and updates, clinical information, and appointment payment/reminder workflows. |
+| Hospital | Hospital profile and dashboard, doctor/patient coordination, and ambulance/emergency workflows. |
+| Ambulance driver | Ambulance status and assigned emergency-case updates. |
+| Administrator | Cross-hospital administration of users, appointments, ambulances, donors, and emergency reports. |
 
-Twilio and Razorpay features are configuration-dependent. Nominatim is called by the frontend when resolving coordinates to a place label.
+## Technology Stack
 
-## 4. Application Architecture
+| Area | Technologies present in the project |
+| --- | --- |
+| Frontend | React 19, Vite 8, React Router, Tailwind CSS, Recharts, jsPDF, Socket.IO client |
+| Backend | Node.js (ES modules), Express 5, Socket.IO, Multer |
+| Database | MongoDB and Mongoose, including geospatial queries |
+| Authentication | JSON Web Tokens (JWT), bcrypt password hashing, and role/ownership middleware |
+| Integrations | Razorpay payment flow, Twilio SMS/WhatsApp reminders, and OpenStreetMap Nominatim reverse geocoding |
 
-The two React/Vite applications call the Express REST API. The backend routes requests through middleware, controllers, and services; Mongoose reads and writes MongoDB collections. Socket.IO runs on the same HTTP server and broadcasts selected changes to connected clients. The browser also calls Nominatim directly for reverse geocoding.
+Razorpay and Twilio functionality requires valid credentials and configuration. The production database provider is not identified by the repository configuration.
+
+## System Architecture
+
+The two browser applications use the Express REST API for application data. The backend applies middleware and routes requests to controllers and services; Mongoose persists data in MongoDB. Socket.IO runs on the backend HTTP server and sends selected updates to connected frontends. The main frontend also uses Nominatim for reverse geocoding.
 
 ```mermaid
 flowchart LR
     subgraph Browser["Browser"]
-        Portal["Patient / Doctor / Hospital / Driver UI<br/>React + Vite"]
-        Admin["Admin dashboard<br/>React + Vite"]
+        Client["Patient, doctor, hospital<br/>and driver UI"]
+        Admin["Admin dashboard"]
     end
 
-    subgraph Backend["Node.js server"]
+    subgraph Server["Node.js backend"]
         API["Express REST API"]
-        Pipeline["Routes → middleware → controllers → services"]
-        Realtime["Socket.IO event server"]
+        Logic["Routes, middleware,<br/>controllers and services"]
+        Socket["Socket.IO"]
         Models["Mongoose models"]
     end
 
     DB[("MongoDB")]
-    Pay["Razorpay"]
-    Msg["Twilio SMS / WhatsApp"]
-    Geo["Nominatim reverse geocoding"]
+    Payments["Razorpay"]
+    Messaging["Twilio SMS / WhatsApp"]
+    Geocoding["Nominatim"]
 
-    Portal -->|"HTTP / JSON + Bearer JWT"| API
+    Client -->|"HTTP / JSON + Bearer JWT"| API
     Admin -->|"HTTP / JSON + Bearer JWT"| API
-    API --> Pipeline --> Models --> DB
-    API <-->|"Socket.IO"| Realtime
-    Portal <-->|"Socket.IO events"| Realtime
-    Admin <-->|"Socket.IO events"| Realtime
-    Pipeline -. "payment order / verification" .-> Pay
-    Pipeline -. "appointment reminders" .-> Msg
-    Portal -. "reverse geocode" .-> Geo
+    API --> Logic --> Models --> DB
+    API <-->|"Socket.IO"| Socket
+    Client <-->|"Selected events"| Socket
+    Admin <-->|"Selected events"| Socket
+    Logic -. "Payment operations" .-> Payments
+    Logic -. "Appointment reminders" .-> Messaging
+    Client -. "Reverse geocoding" .-> Geocoding
 ```
 
-## 5. Project Folder Structure
+## Application Workflow
+
+1. A user opens the client application or admin dashboard and signs in or registers through the relevant role workflow.
+2. The frontend sends API requests to the backend. Authenticated requests include a Bearer token.
+3. The backend validates requests and applies authentication, role, and resource-access checks before handling application operations.
+4. Services read or update MongoDB through Mongoose. Configured payment or reminder flows can also call Razorpay or Twilio.
+5. For supported workflows, the backend and connected frontends exchange selected Socket.IO events.
+
+## Screenshots
+
+These are static repository captures. They do not verify current production availability, live data, or operational metrics.
+
+### Home page
+
+![MediPulse home page](docs/screenshots/home-page.png)
+
+### Patient dashboard
+
+![MediPulse patient dashboard](docs/screenshots/patient-dashboard.png)
+
+### Doctor dashboard
+
+![MediPulse doctor dashboard](docs/screenshots/doctor-dashboard.png)
+
+### Hospital dashboard
+
+![MediPulse hospital dashboard](docs/screenshots/hospital-dashboard.png)
+
+### Ambulance driver dashboard
+
+![MediPulse ambulance driver dashboard](docs/screenshots/ambulance-dashboard.png)
+
+### Admin dashboard
+
+![MediPulse admin dashboard](docs/screenshots/admin-dashboard.png)
+
+## Project Directory Structure
 
 ```text
 MediPulse/
 ├── client/
-│   ├── doctor-frontend/          # Main patient, doctor, hospital, and driver application
-│   │   ├── public/               # Static public assets
+│   ├── doctor-frontend/          # Patient, doctor, hospital, and driver application
+│   │   ├── public/
 │   │   └── src/
-│   │       ├── components/       # Shared UI, auth guards, realtime components
-│   │       ├── lib/              # API/auth/socket/geolocation helpers
-│   │       └── pages/            # Role-specific screens and landing/auth pages
-│   └── doctor-admin/             # Separate administrator dashboard
+│   │       ├── components/
+│   │       ├── lib/              # API, auth, Socket.IO, and geolocation helpers
+│   │       └── pages/
+│   └── doctor-admin/             # Separate administrator application
 │       ├── public/
 │       └── src/
 │           ├── components/
 │           ├── lib/
 │           └── pages/
+├── docs/
+│   └── screenshots/
 └── server/
-    ├── controllers/              # HTTP request handlers
+    ├── controllers/
     ├── helper/                   # Admin seeding scripts
-    ├── middleware/               # Authentication, authorization, validation, errors
-    ├── models/                   # Mongoose schemas
-    ├── routes/                   # Express route modules
-    ├── services/                 # Application and realtime workflows
-    ├── tests/                    # Node.js authentication and emergency geolocation tests
-    ├── uploads/                  # Uploaded files
-    └── utils/                    # Database, geolocation, reminder, and domain helpers
+    ├── middleware/
+    ├── models/
+    ├── routes/
+    ├── services/
+    ├── tests/                    # Authentication and emergency geolocation tests
+    └── utils/
 ```
 
-There is no root-level package manifest; install dependencies in each of the three application directories.
+There is no root package manifest. Install dependencies separately in `server`, `client/doctor-frontend`, and `client/doctor-admin`.
 
-## 6. Prerequisites
+## Installation and Local Development
 
-- Node.js **20.19+** or **22.12+** (the checked-in Vite 8 lockfile declares these supported ranges).
+### Prerequisites
+
+- Node.js 20.19+ or 22.12+ for the Vite 8 frontends.
 - npm.
-- A MongoDB instance, either local or MongoDB Atlas.
+- A MongoDB instance reachable by the backend.
 - Git.
-- Optional: Razorpay credentials for the payment workflow; Twilio credentials and sender configuration for SMS/WhatsApp reminders.
-
-## 7. Installation and Setup
 
 ### Clone the repository
 
@@ -128,7 +176,7 @@ cd MediPulse
 
 ### Install dependencies
 
-Run `npm ci` once in each directory:
+Run `npm ci` in each application directory:
 
 ```bash
 cd server
@@ -145,9 +193,9 @@ cd client/doctor-admin
 npm ci
 ```
 
-### Configure the backend
+### Configure MongoDB and the backend
 
-Create `server/.env` locally. There is no checked-in server environment template. For a local MongoDB instance, a starting configuration is:
+Create `server/.env` for local development. The backend requires a MongoDB connection string and a JWT secret. For example:
 
 ```dotenv
 PORT=5000
@@ -156,34 +204,23 @@ JWT_SECRET=<replace-with-a-long-random-secret>
 FRONTEND_URLS=http://localhost:5173,http://localhost:5174
 ```
 
-Replace the JWT placeholder before starting the server. For MongoDB Atlas, use your own connection URI in `MONGO_URI` and ensure the database user and network access are configured in Atlas. Do not commit `.env` files or put real credentials in documentation.
+Start a local MongoDB instance before starting the backend, or use a MongoDB connection string for an instance you control. The repository does not identify which database provider is used in production. Do not commit `.env` files or real credentials.
 
-The backend defaults to port `3000` when `PORT` is omitted. Both frontend environment examples use port `5000`; either set `PORT=5000` as above or set each frontend's `VITE_API_BASE_URL` to the actual backend address.
-
-Additional backend variables used by the code:
-
-| Variable | When it is needed |
-| --- | --- |
-| `MONGO_URI_FALLBACK` | Optional non-SRV MongoDB URI fallback for an SRV DNS lookup failure. |
-| `FRONTEND_URL`, `FRONTEND_URLS` | Optional browser origins added to the CORS allowlist; `FRONTEND_URLS` accepts comma-separated origins. |
-| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Optional Razorpay order creation and payment verification. |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_SMS_FROM`, `TWILIO_WHATSAPP_FROM` | Optional SMS and WhatsApp appointment reminders. |
-| `REMINDER_LEAD_MINUTES`, `REMINDER_SCAN_INTERVAL_MS` | Optional reminder scheduling settings. |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Admin seeding configuration; credentials are required by `npm run seed:admin:credentials`. |
+The backend defaults to port `3000` if `PORT` is omitted. Setting it to `5000` matches the local API URL used by the frontend examples below.
 
 ### Configure both frontends
 
-Each frontend directory contains an `.env.example`. Copy it to `.env.local` in that same directory, or create `.env.local` with the following local API URL:
+Both frontend directories contain an `.env.example`. Copy it to `.env.local` in that frontend directory and set:
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:5000
 ```
 
-This setting is needed in both `client/doctor-frontend` and `client/doctor-admin` when the backend listens on port `5000`. Keep any real secrets out of frontend variables; Vite variables are delivered to the browser.
+Vite variables are included in browser builds and must not contain secrets.
 
 ### Start the backend and frontends
 
-Start each command in its own terminal, from the indicated directory:
+Run each command in a separate terminal, from its indicated directory:
 
 ```bash
 # Terminal 1
@@ -203,99 +240,111 @@ cd client/doctor-admin
 npm run dev -- --port 5174 --strictPort
 ```
 
-The backend connects to MongoDB before it starts listening. Open the local URLs printed by Vite in each terminal. The Vite development ports above are included in the backend's local CORS allowlist.
+These are development-only addresses. Open the Vite URLs printed in the terminal. The backend allows these local origins for CORS.
 
-To create or update an admin user, configure `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `server/.env` and run `npm run seed:admin:credentials` from `server`. Store the credentials securely and do not commit them.
+To seed an admin user locally, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `server/.env`, optionally set `ADMIN_NAME`, then run `npm run seed:admin:credentials` from `server`. Keep the credentials private.
 
-## 8. Security and Error Handling
+## Environment Variables
 
-- API authentication uses Bearer JWTs. Middleware enforces role permissions and, for supported resources, owner-or-role access.
-- Passwords are hashed with `bcrypt`; plaintext passwords should never be stored or committed.
-- CORS allows configured frontend origins and the local development origins declared by the server.
-- The backend has shared 404 and error middleware. It handles malformed JSON, duplicate-key conflicts, Mongoose validation/cast errors, and other HTTP errors; unexpected server errors are logged and returned with a generic message.
-- The frontend clears its stored session and redirects to login after an authenticated request receives `401`.
-- The current browser clients store their JWT in `localStorage`. Treat this as a security trade-off: do not use shared or untrusted devices for sensitive accounts.
-- Socket.IO clients send a user ID and role when registering. The current server registration handler uses those client-provided values to assign rooms; room membership should not be treated as authorization. Add server-side socket token verification and authorization before relying on rooms to protect sensitive events.
-- Use HTTPS, restricted CORS origins, protected database credentials, and appropriately secured upload storage in any deployment. The repository alone does not establish production readiness.
+The backend reads `server/.env`. The frontends read `VITE_API_BASE_URL`; configure it separately in each Vercel project for production.
 
-## 9. Testing and Quality Checks
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Backend listening port; defaults to `3000`. |
+| `MONGO_URI` | Required MongoDB connection string. |
+| `MONGO_URI_FALLBACK` | Optional fallback connection string for an SRV DNS lookup failure. |
+| `JWT_SECRET` | Secret used to sign and verify authentication tokens. |
+| `FRONTEND_URL`, `FRONTEND_URLS` | Additional allowed CORS origins; `FRONTEND_URLS` accepts comma-separated origins. |
+| `VITE_API_BASE_URL` | Frontend API base URL. Use `http://localhost:5000` locally and the production backend URL below in Vercel settings. |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Optional Razorpay payment configuration. |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_SMS_FROM`, `TWILIO_WHATSAPP_FROM` | Optional Twilio messaging configuration. |
+| `REMINDER_LEAD_MINUTES`, `REMINDER_SCAN_INTERVAL_MS` | Optional appointment reminder timing settings. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Admin seeding inputs; credentials are required by `npm run seed:admin:credentials`. |
 
-The backend tests use Node's built-in test runner. Run all existing tests from `server`:
+Use placeholders when sharing configuration examples. Never put database credentials, JWT secrets, payment credentials, or messaging tokens in the README or frontend variables.
+
+## API Integration
+
+The production API base URL supplied for this deployment is [`https://medipulse-187w.onrender.com`](https://medipulse-187w.onrender.com). The Express server mounts these route families:
+
+| Route prefix | Functionality |
+| --- | --- |
+| `/auth` | Registration, login, and authentication workflows |
+| `/patients` | Patient resources |
+| `/doctors` | Doctor resources |
+| `/appointments` | Appointment and payment-related workflows |
+| `/hospitals` | Hospital resources and administration |
+| `/visitor-counter` | Visitor count and tracking |
+| `/api/ambulances` | Ambulance resources |
+| `/api/emergency` | Emergency requests and dispatch |
+| `/api/bloodbanks` | Blood-bank resources |
+| `/api/blood-requests` | Blood requests |
+| `/api/donors` | Donor resources |
+
+
+## Deployment Architecture
+
+The supplied deployment arrangement is:
+
+- **Client frontend:** Vercel — [medi-pulse-client.vercel.app](https://medi-pulse-client.vercel.app/)
+- **Admin frontend:** Vercel — [medi-pulse-admin.vercel.app/login](https://medi-pulse-admin.vercel.app/login)
+- **Backend:** Deployed on Render
+
+Each Vercel configuration rewrites application routes to `index.html` for client-side routing. Both frontends communicate with the backend over HTTP and Socket.IO. Configure `VITE_API_BASE_URL` for each frontend and configure the backend's `FRONTEND_URLS`/`FRONTEND_URL` CORS settings for the deployed frontend origins. The actual Vercel environment values, Render CORS settings, database provider, and service availability were not independently verified.
+
+## Security Features
+
+- JWT Bearer tokens are used for authenticated API requests; backend middleware applies role and resource-access checks.
+- Passwords are hashed with bcrypt.
+- Shared backend error middleware handles not-found and request errors, including common malformed JSON, duplicate-key, and Mongoose validation/cast failures.
+- Frontend API helpers clear the stored session and redirect to login when an authenticated request receives `401`.
+- The frontends currently store authentication tokens in `localStorage`, which has security trade-offs on shared or compromised devices.
+- Socket.IO room registration accepts user/role details from the connecting client. Do not treat room membership as authorization for sensitive events without server-side socket authentication and authorization.
+
+The repository does not establish production security or healthcare-regulatory compliance. Use test data for evaluation and do not submit real patient information.
+
+## Testing
+
+The backend tests use Node's built-in test runner. From `server`, run all existing tests:
 
 ```bash
 node --test
 ```
 
-Run the emergency geolocation tests by themselves:
+Run the emergency geolocation tests specifically:
 
 ```bash
 node --test tests/emergencyGeo.test.js
 ```
 
-The emergency geolocation tests cover numeric coordinate parsing, missing/out-of-range coordinates, positive search radii, bounding-box fallback behavior around the antimeridian, distance calculation, and middleware rejection of invalid coordinates.
+These tests cover coordinate parsing and validation, positive search radii, bounding-box fallback behavior, distance calculation, and middleware rejection of invalid coordinates.
 
-The backend's `npm test` script is currently a placeholder that exits with an error; use `node --test` instead. Each frontend defines `lint` and `build` scripts:
+Both frontend projects define `lint` and `build` scripts. Run them from the relevant frontend directory:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-Run those commands from either frontend directory.
+The backend `npm test` script is currently a placeholder that exits with an error; use `node --test` as shown above.
 
-## 10. Screenshots and Demonstration
+## Future Enhancements
 
-### 1. Home Page
-![MediPulse Home Page](docs/screenshots/home-page.png)
+- Authenticate Socket.IO connections and authorize room membership on the server.
+- Define and test an explicit token expiry and refresh policy.
+- Expand automated integration tests for authentication, appointments, and emergency workflows.
+- Replace the backend's placeholder `npm test` script with the supported test command.
+- Provide a backend environment template and align development defaults.
+- Review production monitoring, upload storage, backups, and privacy controls before handling real healthcare data.
 
-### 2. Patient Dashboard
-![Patient Dashboard](docs/screenshots/patient-dashboard.png)
-
-### 3. Doctor Dashboard
-![Doctor Dashboard](docs/screenshots/doctor-dashboard.png)
-
-### 4. Hospital Dashboard
-![Hospital Dashboard](docs/screenshots/hospital-dashboard.png)
-
-### 5. Ambulance Dashboard
-![Ambulance Dashboard](docs/screenshots/ambulance-dashboard.png)
-
-### 6. Admin Dashboard
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
-
-## 11. AI-Assisted Development Experience
-
-AI tools were used during development to analyze the existing application, identify improvement opportunities, and assist with implementation.
-
-### How Code0 Was Used
-
-Code0 was primarily used for architecture analysis, codebase understanding, and identifying potential improvements.
-
-The following four tasks were explored using Code0:
-
-1. **Centralized Error Handling:** Analyze backend error-handling practices and recommend a consistent API error-handling mechanism.
-2. **Authentication Improvements:** Identify expired-session and unauthorized-request handling issues.
-3. **Emergency Geolocation:** Analyze ambulance location lookup and recommend stronger coordinate validation and fallback handling.
-4. **Testing and Reliability:** Identify important emergency geolocation scenarios and recommend focused automated tests.
-
-### Implementation Experience
-
-Based on the analysis and recommendations, improvements were implemented in the project. GitHub Copilot assisted with code implementation and development.
-
-Code0 was used for analysis and recommendations; it did not directly implement application code. This workflow helped improve my understanding of AI-assisted software development, debugging, code quality, and system reliability.
-
-## 12. Future Improvements
-
-- Validate Socket.IO connections and room membership with server-side authentication and role checks.
-- Add explicit JWT lifetime/refresh policy and expand automated tests around session lifecycle behavior.
-- Extend emergency geolocation tests with service/API-level cases, in addition to the current focused utility and middleware tests.
-- Replace the backend test placeholder with a documented test script and add broader integration coverage.
-- Add a safe backend environment template and keep local backend/frontend port defaults consistent.
-- Assess durable upload storage, operational monitoring, backup, and privacy controls before any production deployment.
-
-## 13. Author and Project Links
+## Contributors / Developer Information
 
 - **Project:** MediPulse
-- **GitHub Repository:** [pushkar-baravkar/MediPulse](https://github.com/pushkar-baravkar/MediPulse)
-- **Live Demo:** [https://medi-pulse-client.vercel.app/](https://medi-pulse-client.vercel.app/)
-- **Repository Owner:** [Pushkar Baravkar](https://github.com/pushkar-baravkar)
+- **Repository:** [pushkar-baravkar/MediPulse](https://github.com/pushkar-baravkar/MediPulse)
+- **Repository owner:** [pushkar-baravkar](https://github.com/pushkar-baravkar)
+
+### AI-Assisted Development and Code0 Contribution
+
+Code0 was used for architecture analysis and recommendations. Its activities included analyzing the application architecture and module relationships; identifying backend, authentication, security, and reliability improvement opportunities; and recommending centralized API error handling, expired-session handling, stronger emergency geolocation validation and fallback lookup, and focused emergency-geolocation tests.
+
+GitHub Copilot assisted with implementing code changes. Code0 provided analysis and recommendations; it did not directly write or implement application code.
